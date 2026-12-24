@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FrontierEval</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d6ff4b'/><text x='16' y='22' text-anchor='middle' font-size='14' font-family='sans-serif' fill='%2313200a'>FE</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark">FE</span>
+      <div>
+        <strong>FrontierEval</strong>
+        <p>Expert data production and frontier model evaluation</p>
+      </div>
+    </div>
+    <nav>
+      <button data-view="dashboard" class="nav active">Dashboard</button>
+      <button data-view="suites" class="nav">Suites</button>
+      <button data-view="models" class="nav">Models</button>
+      <button data-view="runs" class="nav">Runs</button>
+      <button data-view="review" class="nav">Expert review</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="banner" class="banner hidden"></section>
+
+    <section id="view-dashboard" class="view">
+      <div class="hero">
+        <div>
+          <h1>Evaluate models. Produce expert data.</h1>
+          <p>Import a suite, register a real model endpoint, run the evaluation, then have an expert accept, correct, or reject each item. Scores come only from recorded responses and graders.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="btn-seed" class="primary">Load bundled suites</button>
+          <a class="ghost" href="/api/export/dataset">Export expert dataset</a>
+        </div>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Recent runs</h2>
+          <div id="dash-runs" class="stack"></div>
+        </article>
+        <article class="card">
+          <h2>How a run is scored</h2>
+          <ol class="steps">
+            <li>Each task prompt is sent to the registered provider.</li>
+            <li>The raw response is stored with latency and token usage.</li>
+            <li>A deterministic grader compares the response to gold or a rubric rule.</li>
+            <li>Provider failures stay ungraded. Nothing is filled in.</li>
+            <li>Experts review items and export accepted or corrected answers.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-suites" class="view hidden">
+      <div class="section-head">
+        <h1>Suites</h1>
+        <form id="form-suite" class="inline-form">
+          <input name="name" placeholder="Suite name" required />
+          <input name="description" placeholder="Description" />
+          <button class="primary" type="submit">Create suite</button>
+        </form>
+      </div>
+      <div id="suite-list" class="stack"></div>
+      <article class="card hidden" id="suite-detail">
+        <div class="section-head">
+          <div>
+            <h2 id="suite-title"></h2>
+            <p id="suite-desc" class="muted"></p>
+          </div>
+          <form id="form-run" class="inline-form">
+            <select name="model_id" id="run-model" required></select>
+            <button class="primary" type="submit">Run evaluation</button>
+          </form>
+        </div>
+        <form id="form-task" class="task-form">
+          <textarea name="prompt" placeholder="Task prompt" required></textarea>
+          <input name="gold" placeholder="Gold answer" />
+          <select name="grader">
+            <option>exact</option>
+            <option>contains</option>
+            <option>numeric</option>
+            <option>multiple_choice</option>
+            <option>regex</option>
+            <option>json_fields</option>
+            <option>ungraded</option>
+          </select>
+          <input name="domain" placeholder="Domain" value="general" />
+          <button type="submit">Add task</button>
+        </form>
+        <div id="task-list" class="stack"></div>
+        <h3>Leaderboard</h3>
+        <div id="leaderboard"></div>
+      </article>
+    </section>
+
+    <section id="view-models" class="view hidden">
+      <div class="section-head">
+        <h1>Models</h1>
+      </div>
+      <p class="muted">API keys are read from environment variables at evaluation time. They are never stored in the database.</p>
+      <form id="form-model" class="card form-grid">
+        <input name="name" placeholder="Display name" required />
+        <select name="provider">
+          <option value="openai">openai</option>
+          <option value="anthropic">anthropic</option>
+          <option value="xai">xai</option>
+          <option value="local">local</option>
+          <option value="openai_compatible">openai_compatible</option>
+        </select>
+        <input name="model_id" placeholder="Provider model id" required />
+        <input name="base_url" placeholder="Base URL (optional)" />
+        <input name="api_key_env" placeholder="API key env var (optional)" />
+        <button class="primary" type="submit">Register model</button>
+      </form>
+      <div id="model-list" class="stack"></div>
+    </section>
+
+    <section id="view-runs" class="view hidden">
+      <div class="section-head">
+        <h1>Runs</h1>
+      </div>
+      <div id="run-list" class="stack"></div>
+      <article class="card hidden" id="run-detail">
+        <div class="section-head">
+          <h2 id="run-title"></h2>
+          <a id="run-export" class="ghost" href="#">Export JSONL</a>
+        </div>
+        <div id="run-summary" class="metrics"></div>
+        <div id="run-results" class="stack"></div>
+      </article>
+    </section>
+
+    <section id="view-review" class="view hidden">
+      <div class="section-head">
+        <h1>Expert review</h1>
+        <a class="ghost" href="/api/export/dataset">Export accepted dataset</a>
+      </div>
+      <p class="muted">Review recorded model outputs. Accept, correct, or reject. The original model score is preserved.</p>
+      <div id="review-list" class="stack"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

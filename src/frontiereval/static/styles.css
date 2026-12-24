@@ -1,0 +1,113 @@
+:root {
+  --bg: #0f1412;
+  --bg-2: #17201c;
+  --card: #1c2722;
+  --line: #2c3b34;
+  --text: #e8efe9;
+  --muted: #9aada3;
+  --accent: #d6ff4b;
+  --accent-2: #7ad7c4;
+  --danger: #ff8a7a;
+  --ok: #8ee0a8;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(15, 20, 18, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.mark {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--accent); color: #13200a; font-weight: 800;
+}
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav, .ghost, .primary, .inline-form button, .task-form button, .form-grid button, .review-actions button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.nav.active, .primary {
+  background: var(--accent);
+  color: #13200a;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.ghost { text-decoration: none; display: inline-flex; align-items: center; }
+
+main { padding: 28px; max-width: 1180px; margin: 0 auto; }
+.hidden { display: none !important; }
+.hero, .card, .banner {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.hero {
+  display: flex; justify-content: space-between; gap: 24px;
+  padding: 28px; margin-bottom: 20px;
+}
+.hero h1, .section-head h1, .card h2 { margin: 0 0 8px; }
+.hero p, .muted { color: var(--muted); }
+.hero-actions, .section-head, .inline-form, .review-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.section-head { justify-content: space-between; margin-bottom: 16px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.metric { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.metric strong { display: block; font-size: 28px; }
+.metric span { color: var(--muted); font-size: 13px; }
+.grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+.card { padding: 20px; }
+.stack { display: grid; gap: 10px; }
+.item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--bg-2);
+}
+.item header { display: flex; justify-content: space-between; gap: 12px; }
+.pill {
+  display: inline-flex; border-radius: 999px; padding: 2px 8px;
+  font-size: 12px; border: 1px solid var(--line); color: var(--muted);
+}
+.pill.ok { color: var(--ok); border-color: #2f6a45; }
+.pill.bad { color: var(--danger); border-color: #7a3b34; }
+.pill.run { color: var(--accent-2); }
+.steps { color: var(--muted); padding-left: 18px; }
+.inline-form input, .inline-form select, .task-form input, .task-form select, .task-form textarea,
+.form-grid input, .form-grid select, .review-card input, .review-card textarea, .review-card select {
+  background: #101613; color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 10px;
+}
+.task-form, .form-grid { display: grid; gap: 10px; margin: 16px 0; }
+.form-grid { grid-template-columns: repeat(3, 1fr); }
+.banner { padding: 12px 16px; margin-bottom: 16px; }
+.banner.error { border-color: #7a3b34; color: var(--danger); }
+.banner.ok { border-color: #2f6a45; color: var(--ok); }
+pre { white-space: pre-wrap; color: #d5e4db; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.review-card textarea { width: 100%; min-height: 70px; }
+
+@media (max-width: 860px) {
+  .top, .hero, .grid-2, .metrics, .form-grid { display: grid; grid-template-columns: 1fr; }
+  main { padding: 16px; }
+}
